@@ -223,7 +223,7 @@ requirement-ID reminders; `.pre-commit-config.yaml` carries `fmt`, `cargo check`
 ## Scope boundaries — ask before
 
 - **Adding a dependency.** The crate is deliberately close to dependency-free (`serde`,
-  `chrono`, `rust_decimal`, `validator`). Report the finding; do not edit `Cargo.toml`.
+  `jiff`, `rust_decimal`, `validator`). Report the finding; do not edit `Cargo.toml`.
 - **Breaking the public type surface.** Renaming or removing an exported type, changing a
   field's type or optionality — semver-breaking for downstream CSMS and charging-station
   implementations.
