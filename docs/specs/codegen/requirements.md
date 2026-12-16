@@ -22,8 +22,8 @@ any valid RFC3339 timestamp, including one carrying a non-UTC offset, and shall
 yield the equivalent instant expressed in UTC.
 
 **CG-R-003** — Deserializing a string that is not a valid RFC3339 timestamp
-shall fail with a deserialization error carrying the underlying parse message,
-never a panic.
+shall fail with a deserialization error carrying a message that names the cause
+of the failure, never a panic.
 
 **CG-R-004** — The optional variant of the adapter shall serialize an absent
 value as JSON `null`, and shall deserialize JSON `null` to an absent value.

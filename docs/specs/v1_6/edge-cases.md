@@ -19,7 +19,9 @@ This differs from v2.0.1 and v2.1, which drop sub-seconds.
 **What happens:** v1.6 parsing rejects non-RFC 3339 forms, rejects a missing
 offset, and clamps a leap second to `:59`, as the codegen adapter does. Crate
 version 4 also accepted an offset without a colon (`+0200`) and an expanded
-year (`+002023-…`). Version 5 rejects both.
+year (`+002023-…`). Version 5 rejects both. Serializing an instant before year
+0000 in UTC fails with a serialization error.
 **Why:** One parsing rule for all versions. See the codegen edge cases "Only
-strict RFC 3339 is accepted" and "Leap second is clamped".
-**Cites:** OA-R-003, OA-R-004
+strict RFC 3339 is accepted", "Leap second is clamped" and "Range is limited by
+the timestamp type".
+**Cites:** OA-R-001, OA-R-003, OA-R-004

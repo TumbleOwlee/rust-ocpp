@@ -27,8 +27,8 @@ exactly the strings that the codegen date-time adapter accepts, and shall yield
 the equivalent instant in UTC.
 
 **OA-R-004** — Deserializing a string that is not accepted under OA-R-003, or
-that has no offset, shall fail with a deserialization error carrying the
-underlying parse message, never a panic.
+that has no offset, shall fail with a deserialization error carrying a message
+that names the cause of the failure, never a panic.
 
 **OA-R-005** — An optional date-time field of a v1.6 type shall be omitted from
 the serialized output when absent.
