@@ -1,4 +1,4 @@
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use validator::Validate;
 
 /// This contains the field definition of the GetDiagnostics.req PDU sent by the Central System to the Charge Point. See also Get Diagnostics
@@ -14,11 +14,19 @@ pub struct GetDiagnosticsRequest {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub retry_interval: Option<i32>,
     /// Optional. This contains the date and time of the oldest logging information to include in the diagnostics.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub start_time: Option<DateTime<Utc>>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        with = "crate::v1_6::helpers::datetime_rfc3339::option"
+    )]
+    pub start_time: Option<Timestamp>,
     /// Optional. This contains the date and time of the latest logging information to include in the diagnostics.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub stop_time: Option<DateTime<Utc>>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        with = "crate::v1_6::helpers::datetime_rfc3339::option"
+    )]
+    pub stop_time: Option<Timestamp>,
 }
 
 /// This contains the field definition of the GetDiagnostics.conf PDU sent by the Charge Point to the Central System in response to a GetDiagnosticsRequest PDU. See also Get Diagnostics

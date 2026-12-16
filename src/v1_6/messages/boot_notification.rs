@@ -39,7 +39,7 @@
 //! RemoteStartTransaction.req and RemoteStopTransaction.req
 
 use crate::v1_6::types::RegistrationStatus;
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use validator::Validate;
 
 #[derive(serde::Serialize, serde::Deserialize, Validate, Debug, Clone, PartialEq, Default)]
@@ -104,7 +104,8 @@ pub struct BootNotificationRequest {
 pub struct BootNotificationResponse {
     /// # From OCPP Specification
     /// Required. This contains the Central System’s current time.
-    pub current_time: DateTime<Utc>,
+    #[serde(with = "crate::v1_6::helpers::datetime_rfc3339")]
+    pub current_time: Timestamp,
 
     /// # From OCPP Specification
     /// Required. When RegistrationStatus is Accepted, this contains the heartbeat interval in

@@ -7,3 +7,7 @@ mod schema_validation;
 /// `#[cfg(test)] mod tests` because they are overwritten on regeneration.
 #[cfg(test)]
 mod helpers;
+
+/// Date-time fields of the v1.6 types.
+#[cfg(all(test, feature = "v1_6"))]
+mod datetime_v1_6;

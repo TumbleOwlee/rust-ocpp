@@ -1,4 +1,4 @@
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 
 use super::AuthorizationStatus;
 use validator::Validate;
@@ -8,8 +8,12 @@ use validator::Validate;
 #[serde(rename_all = "camelCase")]
 pub struct IdTagInfo {
     /// Optional. This contains the date at which idTag should be removed from the Authorization Cache.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub expiry_date: Option<DateTime<Utc>>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        with = "crate::v1_6::helpers::datetime_rfc3339::option"
+    )]
+    pub expiry_date: Option<Timestamp>,
     /// Optional. This contains the parent-identifier. IdToken
     #[validate(length(min = 1, max = 20))]
     #[serde(skip_serializing_if = "Option::is_none")]

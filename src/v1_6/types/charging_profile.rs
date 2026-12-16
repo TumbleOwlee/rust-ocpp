@@ -1,4 +1,4 @@
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 
 use super::{
     ChargingProfileKindType, ChargingProfilePurposeType, ChargingSchedule, RecurrencyKindType,
@@ -15,9 +15,17 @@ pub struct ChargingProfile {
     pub charging_profile_kind: ChargingProfileKindType,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub recurrency_kind: Option<RecurrencyKindType>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub valid_from: Option<DateTime<Utc>>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub valid_to: Option<DateTime<Utc>>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        with = "crate::v1_6::helpers::datetime_rfc3339::option"
+    )]
+    pub valid_from: Option<Timestamp>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        with = "crate::v1_6::helpers::datetime_rfc3339::option"
+    )]
+    pub valid_to: Option<Timestamp>,
     pub charging_schedule: ChargingSchedule,
 }

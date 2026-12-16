@@ -1,6 +1,6 @@
 use crate::v1_6::types::IdTagInfo;
 
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use validator::Validate;
 
 /// This section contains the field definition of the StartTransaction.req PDU sent by the Charge Point to the Central System. See also Start Transaction
@@ -18,7 +18,8 @@ pub struct StartTransactionRequest {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub reservation_id: Option<i32>,
     /// Required. This contains the date and time on which the transaction is started.
-    pub timestamp: DateTime<Utc>,
+    #[serde(with = "crate::v1_6::helpers::datetime_rfc3339")]
+    pub timestamp: Timestamp,
 }
 
 /// This contains the field definition of the StartTransaction.conf PDU sent by the Central System to the Charge Point in response to a StartTransaction.req PDU. See also Start Transaction

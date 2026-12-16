@@ -1,5 +1,4 @@
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 
 use super::SampledValue;
 
@@ -8,7 +7,8 @@ use super::SampledValue;
 #[serde(rename_all = "camelCase")]
 pub struct MeterValue {
     /// Required. Timestamp for measured value(s).
-    pub timestamp: DateTime<Utc>,
+    #[serde(with = "crate::v1_6::helpers::datetime_rfc3339")]
+    pub timestamp: Timestamp,
     /// Required. One or more measured values
     pub sampled_value: Vec<SampledValue>,
 }
