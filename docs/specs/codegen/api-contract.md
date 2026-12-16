@@ -10,7 +10,11 @@ is a normative change and goes through gate 1 — it is what consumers depend on
 
 ## Types
 
-*(Empty.)*
+Every date-time field in the emitted v2.0.1 and v2.1 types has the type
+`jiff::Timestamp`, or `Option<jiff::Timestamp>` when the schema field is
+optional. The crate depends on `jiff` with default features off and only the
+`std` feature on. The crate has no `chrono` dependency and exports no `chrono`
+type.
 
 ## Functions
 

@@ -59,9 +59,10 @@ The specification is split by area; each owns its behavior end to end.
 | Area | Covers | ID prefix |
 |---|---|---|
 | [`codegen`](./docs/specs/codegen/) | The schema-to-Rust generator in `codegen/`, and the code it emits | `CG-R-*` |
+| [`v1_6`](./docs/specs/v1_6/) | OCPP 1.6 date-time behavior | `OA-R-*` |
 
-Per-version areas for OCPP 1.6, 2.0.1 and 2.1 are not created yet; `OA-R-*`,
-`OB-R-*` and `OC-R-*` are reserved for them. See
+The per-version areas for OCPP 2.0.1 and 2.1 are not created yet. `OB-R-*` and
+`OC-R-*` are reserved for them. See
 [`docs/specs/README.md`](./docs/specs/README.md) for how an area is created.
 
 Cross-cutting concerns live in
