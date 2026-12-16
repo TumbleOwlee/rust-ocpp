@@ -4,8 +4,7 @@ use crate::v2_1::datatypes::custom_data::CustomDataType;
 use crate::v2_1::datatypes::status_info::StatusInfoType;
 use crate::v2_1::enumerations::generic_status::GenericStatusEnumType;
 use crate::v2_1::helpers::datetime_rfc3339;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, Clone, PartialEq, Default)]
 #[serde(rename_all = "camelCase")]
@@ -16,7 +15,7 @@ pub struct AFRRSignalRequest {
     pub signal: i32,
     /// Time when signal becomes active.
     #[serde(with = "datetime_rfc3339")]
-    pub timestamp: DateTime<Utc>,
+    pub timestamp: Timestamp,
 }
 
 static_assertions::assert_impl_all!(AFRRSignalRequest: serde::Serialize, serde::de::DeserializeOwned, Clone, core::fmt::Debug, PartialEq, Default);

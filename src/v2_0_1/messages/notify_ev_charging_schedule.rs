@@ -5,8 +5,7 @@ use crate::v2_0_1::datatypes::custom_data::CustomDataType;
 use crate::v2_0_1::datatypes::status_info::StatusInfoType;
 use crate::v2_0_1::enumerations::generic_status::GenericStatusEnumType;
 use crate::v2_0_1::helpers::datetime_rfc3339;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, Clone, PartialEq, Default)]
 #[serde(rename_all = "camelCase")]
@@ -18,7 +17,7 @@ pub struct NotifyEVChargingScheduleRequest {
     pub evse_id: i32,
     /// Periods contained in the charging profile are relative to this point in time.
     #[serde(with = "datetime_rfc3339")]
-    pub time_base: DateTime<Utc>,
+    pub time_base: Timestamp,
 }
 
 static_assertions::assert_impl_all!(NotifyEVChargingScheduleRequest: serde::Serialize, serde::de::DeserializeOwned, Clone, core::fmt::Debug, PartialEq, Default);

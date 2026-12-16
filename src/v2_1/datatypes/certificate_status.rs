@@ -5,8 +5,7 @@ use crate::v2_1::datatypes::custom_data::CustomDataType;
 use crate::v2_1::enumerations::certificate_status::CertificateStatusEnumType;
 use crate::v2_1::enumerations::certificate_status_source::CertificateStatusSourceEnumType;
 use crate::v2_1::helpers::datetime_rfc3339;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 
 /// Revocation status of certificate
 #[derive(serde::Serialize, serde::Deserialize, Debug, Clone, PartialEq, Default)]
@@ -16,7 +15,7 @@ pub struct CertificateStatusType {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub custom_data: Option<CustomDataType>,
     #[serde(with = "datetime_rfc3339")]
-    pub next_update: DateTime<Utc>,
+    pub next_update: Timestamp,
     pub source: CertificateStatusSourceEnumType,
     pub status: CertificateStatusEnumType,
 }

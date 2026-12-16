@@ -2,8 +2,7 @@
 
 use crate::v2_1::datatypes::custom_data::CustomDataType;
 use crate::v2_1::helpers::datetime_rfc3339;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 use validator::Validate;
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, Clone, PartialEq, Validate, Default)]
@@ -17,7 +16,7 @@ pub struct SecurityEventNotificationRequest {
     pub tech_info: Option<String>,
     /// Date and time at which the event occurred.
     #[serde(with = "datetime_rfc3339")]
-    pub timestamp: DateTime<Utc>,
+    pub timestamp: Timestamp,
     /// Type of the security event. This value should be taken from the Security events list.
     #[serde(rename = "type")]
     #[validate(length(max = 50))]

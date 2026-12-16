@@ -7,8 +7,7 @@ use crate::v2_1::datatypes::tariff_energy::TariffEnergyType;
 use crate::v2_1::datatypes::tariff_fixed::TariffFixedType;
 use crate::v2_1::datatypes::tariff_time::TariffTimeType;
 use crate::v2_1::helpers::datetime_rfc3339;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 use validator::Validate;
 
 /// A tariff is described by fields with prices for:
@@ -57,7 +56,7 @@ pub struct TariffType {
         skip_serializing_if = "Option::is_none",
         with = "datetime_rfc3339::option"
     )]
-    pub valid_from: Option<DateTime<Utc>>,
+    pub valid_from: Option<Timestamp>,
 }
 
 static_assertions::assert_impl_all!(TariffType: serde::Serialize, serde::de::DeserializeOwned, Clone, core::fmt::Debug, PartialEq, Default, validator::Validate);

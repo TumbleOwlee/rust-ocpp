@@ -6,8 +6,7 @@ use crate::v2_1::datatypes::message_content::MessageContentType;
 use crate::v2_1::enumerations::message_priority::MessagePriorityEnumType;
 use crate::v2_1::enumerations::message_state::MessageStateEnumType;
 use crate::v2_1::helpers::datetime_rfc3339;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 use validator::Validate;
 
 /// Contains message details, for a message to be displayed on a Charging Station.
@@ -24,7 +23,7 @@ pub struct MessageInfoType {
         skip_serializing_if = "Option::is_none",
         with = "datetime_rfc3339::option"
     )]
-    pub end_date_time: Option<DateTime<Utc>>,
+    pub end_date_time: Option<Timestamp>,
     /// Unique id within an exchange context. It is defined within the OCPP context as a positive Integer value (greater or equal to zero).
     #[validate(range(min = 0))]
     pub id: u32,
@@ -39,7 +38,7 @@ pub struct MessageInfoType {
         skip_serializing_if = "Option::is_none",
         with = "datetime_rfc3339::option"
     )]
-    pub start_date_time: Option<DateTime<Utc>>,
+    pub start_date_time: Option<Timestamp>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub state: Option<MessageStateEnumType>,
     /// During which transaction shall this message be shown.

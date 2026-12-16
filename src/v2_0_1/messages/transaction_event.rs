@@ -10,8 +10,7 @@ use crate::v2_0_1::datatypes::transaction::TransactionType;
 use crate::v2_0_1::enumerations::transaction_event::TransactionEventEnumType;
 use crate::v2_0_1::enumerations::trigger_reason::TriggerReasonEnumType;
 use crate::v2_0_1::helpers::datetime_rfc3339;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 use rust_decimal::Decimal;
 use validator::Validate;
 
@@ -44,7 +43,7 @@ pub struct TransactionEventRequest {
     pub seq_no: i32,
     /// The date and time at which this transaction event occurred.
     #[serde(with = "datetime_rfc3339")]
-    pub timestamp: DateTime<Utc>,
+    pub timestamp: Timestamp,
     pub transaction_info: TransactionType,
     pub trigger_reason: TriggerReasonEnumType,
 }

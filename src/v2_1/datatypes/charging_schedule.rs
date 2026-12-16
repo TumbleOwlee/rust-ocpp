@@ -8,8 +8,7 @@ use crate::v2_1::datatypes::price_level_schedule::PriceLevelScheduleType;
 use crate::v2_1::datatypes::sales_tariff::SalesTariffType;
 use crate::v2_1::enumerations::charging_rate_unit::ChargingRateUnitEnumType;
 use crate::v2_1::helpers::datetime_rfc3339;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 use rust_decimal::Decimal;
 use validator::Validate;
 
@@ -69,7 +68,7 @@ pub struct ChargingScheduleType {
         skip_serializing_if = "Option::is_none",
         with = "datetime_rfc3339::option"
     )]
-    pub start_schedule: Option<DateTime<Utc>>,
+    pub start_schedule: Option<Timestamp>,
     /// *(2.1)* Defaults to false. When true, disregard time zone offset in dateTime fields of  _ChargingScheduleType_ and use unqualified local time at Charging Station instead.
     ///  This allows the same `Absolute` or `Recurring` charging profile to be used in both summer and winter time.
     #[serde(skip_serializing_if = "Option::is_none")]

@@ -3,8 +3,7 @@
 use crate::v2_1::datatypes::custom_data::CustomDataType;
 use crate::v2_1::datatypes::stream_data_element::StreamDataElementType;
 use crate::v2_1::helpers::datetime_rfc3339;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 use validator::Validate;
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, Clone, PartialEq, Validate, Default)]
@@ -12,7 +11,7 @@ use validator::Validate;
 pub struct NotifyPeriodicEventStream {
     /// Base timestamp to add to time offset of values.
     #[serde(with = "datetime_rfc3339")]
-    pub basetime: DateTime<Utc>,
+    pub basetime: Timestamp,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub custom_data: Option<CustomDataType>,
     #[validate(length(min = 1))]

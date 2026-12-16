@@ -7,8 +7,7 @@ use crate::v2_1::datatypes::reactive_power_params::ReactivePowerParamsType;
 use crate::v2_1::datatypes::voltage_params::VoltageParamsType;
 use crate::v2_1::enumerations::der_unit::DERUnitEnumType;
 use crate::v2_1::helpers::datetime_rfc3339;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 use rust_decimal::Decimal;
 use validator::Validate;
 
@@ -46,7 +45,7 @@ pub struct DERCurveType {
         skip_serializing_if = "Option::is_none",
         with = "datetime_rfc3339::option"
     )]
-    pub start_time: Option<DateTime<Utc>>,
+    pub start_time: Option<Timestamp>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub voltage_params: Option<VoltageParamsType>,
     pub y_unit: DERUnitEnumType,

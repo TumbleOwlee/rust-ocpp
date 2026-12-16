@@ -268,7 +268,7 @@ fn render_type(ty: &IrTypeRef) -> String {
         IrTypeRef::Int { min, max } => int_width(*min, *max).to_string(),
         IrTypeRef::Number => "Decimal".to_string(),
         IrTypeRef::Bool => "bool".to_string(),
-        IrTypeRef::DateTime => "DateTime<Utc>".to_string(),
+        IrTypeRef::DateTime => "Timestamp".to_string(),
         IrTypeRef::Array(inner) => format!("Vec<{}>", render_type(inner)),
     }
 }
@@ -290,8 +290,7 @@ fn collect_type_imports(
             imports.insert("use rust_decimal::Decimal;".to_string());
         }
         IrTypeRef::DateTime => {
-            imports.insert("use chrono::DateTime;".to_string());
-            imports.insert("use chrono::Utc;".to_string());
+            imports.insert("use jiff::Timestamp;".to_string());
             imports.insert(format!("use crate::{version}::helpers::datetime_rfc3339;"));
         }
         IrTypeRef::Array(inner) => collect_type_imports(inner, version, module_of, imports),
@@ -418,48 +417,166 @@ fn render_validator(model: &IrModel) -> String {
     s
 }
 
-const DATETIME_TEMPLATE: &str = r#"use chrono::{DateTime, SecondsFormat, Utc};
+const DATETIME_TEMPLATE: &str = r#"use core::fmt;
+
+use jiff::Timestamp;
 use serde::{Deserialize, Deserializer, Serializer};
 
-pub fn serialize<S>(date: &DateTime<Utc>, serializer: S) -> Result<S::Ok, S::Error>
+/// Unix second of `0000-01-01T00:00:00Z`, the first instant RFC 3339 can express.
+const YEAR_ZERO_SECOND: i64 = -62_167_219_200;
+
+/// Longest fraction `jiff` accepts, in digits.
+const MAX_FRACTION_DIGITS: usize = 9;
+
+/// Why a string is not accepted or an instant cannot be written.
+enum Error {
+    Shape { position: usize, expected: &'static str },
+    Parse(jiff::Error),
+    Range,
+}
+
+impl fmt::Display for Error {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Error::Shape { position, expected } => {
+                write!(f, "not an RFC 3339 date-time: expected {expected} at byte {position}")
+            }
+            Error::Parse(e) => e.fmt(f),
+            Error::Range => f.write_str("instant is before year 0000 and has no RFC 3339 form"),
+        }
+    }
+}
+
+fn digits(bytes: &[u8], start: usize, count: usize, expected: &'static str) -> Result<usize, Error> {
+    for position in start..start + count {
+        if !bytes.get(position).is_some_and(u8::is_ascii_digit) {
+            return Err(Error::Shape { position, expected });
+        }
+    }
+    Ok(start + count)
+}
+
+fn literal(bytes: &[u8], position: usize, accepted: &[u8], expected: &'static str) -> Result<usize, Error> {
+    match bytes.get(position) {
+        Some(b) if accepted.contains(b) => Ok(position + 1),
+        _ => Err(Error::Shape { position, expected }),
+    }
+}
+
+/// Checks that `input` is a strict RFC 3339 date-time and returns the byte range of the
+/// fractional digits, empty when there is none.
+fn check_shape(input: &str) -> Result<core::ops::Range<usize>, Error> {
+    let bytes = input.as_bytes();
+    let mut pos = digits(bytes, 0, 4, "a year of 4 digits")?;
+    pos = literal(bytes, pos, b"-", "'-'")?;
+    pos = digits(bytes, pos, 2, "a month of 2 digits")?;
+    pos = literal(bytes, pos, b"-", "'-'")?;
+    pos = digits(bytes, pos, 2, "a day of 2 digits")?;
+    pos = literal(bytes, pos, b"Tt ", "'T', 't' or a space")?;
+    pos = digits(bytes, pos, 2, "an hour of 2 digits")?;
+    pos = literal(bytes, pos, b":", "':'")?;
+    pos = digits(bytes, pos, 2, "a minute of 2 digits")?;
+    pos = literal(bytes, pos, b":", "':'")?;
+    pos = digits(bytes, pos, 2, "a second of 2 digits")?;
+
+    let mut fraction = pos..pos;
+    if bytes.get(pos) == Some(&b'.') {
+        let start = pos + 1;
+        let mut end = start;
+        while bytes.get(end).is_some_and(u8::is_ascii_digit) {
+            end += 1;
+        }
+        if end == start {
+            return Err(Error::Shape { position: start, expected: "at least one fraction digit" });
+        }
+        fraction = start..end;
+        pos = end;
+    }
+
+    match bytes.get(pos) {
+        Some(b'Z' | b'z') => pos += 1,
+        Some(b'+' | b'-') => {
+            pos = digits(bytes, pos + 1, 2, "an offset hour of 2 digits")?;
+            pos = literal(bytes, pos, b":", "':' in the offset")?;
+            pos = digits(bytes, pos, 2, "an offset minute of 2 digits")?;
+        }
+        _ => return Err(Error::Shape { position: pos, expected: "a UTC offset ('Z' or '+HH:MM')" }),
+    }
+    if pos != bytes.len() {
+        return Err(Error::Shape { position: pos, expected: "end of input" });
+    }
+    Ok(fraction)
+}
+
+fn parse(input: &str) -> Result<Timestamp, Error> {
+    let fraction = check_shape(input)?;
+    let parsed = if fraction.len() > MAX_FRACTION_DIGITS {
+        let keep = fraction.start + MAX_FRACTION_DIGITS;
+        let mut truncated = String::with_capacity(input.len());
+        truncated.push_str(&input[..keep]);
+        truncated.push_str(&input[fraction.end..]);
+        truncated.parse::<Timestamp>()
+    } else {
+        input.parse::<Timestamp>()
+    };
+    parsed.map_err(Error::Parse)
+}
+
+/// Writes `date` with whole-second precision. The second is floored, so an instant before
+/// 1970 with a sub-second part rounds toward the past.
+fn format(date: &Timestamp) -> Result<String, Error> {
+    let mut second = date.as_second();
+    if date.subsec_nanosecond() < 0 {
+        second -= 1;
+    }
+    if second < YEAR_ZERO_SECOND {
+        return Err(Error::Range);
+    }
+    let floored = Timestamp::from_second(second).map_err(Error::Parse)?;
+    Ok(floored.to_string())
+}
+
+pub fn serialize<S>(date: &Timestamp, serializer: S) -> Result<S::Ok, S::Error>
 where
     S: Serializer,
 {
-    serializer.serialize_str(&date.to_rfc3339_opts(SecondsFormat::Secs, true))
+    let text = format(date).map_err(serde::ser::Error::custom)?;
+    serializer.serialize_str(&text)
 }
 
-pub fn deserialize<'de, D>(deserializer: D) -> Result<DateTime<Utc>, D::Error>
+pub fn deserialize<'de, D>(deserializer: D) -> Result<Timestamp, D::Error>
 where
     D: Deserializer<'de>,
 {
     let s: String = Deserialize::deserialize(deserializer)?;
-    DateTime::parse_from_rfc3339(&s)
-        .map(|dt| dt.with_timezone(&Utc))
-        .map_err(serde::de::Error::custom)
+    parse(&s).map_err(serde::de::Error::custom)
 }
 
 pub mod option {
-    use chrono::{DateTime, SecondsFormat, Utc};
+    use jiff::Timestamp;
     use serde::{self, Deserialize, Deserializer, Serializer};
 
-    pub fn serialize<S>(date: &Option<DateTime<Utc>>, serializer: S) -> Result<S::Ok, S::Error>
+    pub fn serialize<S>(date: &Option<Timestamp>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
     {
         match date {
-            Some(dt) => serializer.serialize_str(&dt.to_rfc3339_opts(SecondsFormat::Secs, true)),
+            Some(dt) => {
+                let text = super::format(dt).map_err(serde::ser::Error::custom)?;
+                serializer.serialize_str(&text)
+            }
             None => serializer.serialize_none(),
         }
     }
 
-    pub fn deserialize<'de, D>(deserializer: D) -> Result<Option<DateTime<Utc>>, D::Error>
+    pub fn deserialize<'de, D>(deserializer: D) -> Result<Option<Timestamp>, D::Error>
     where
         D: Deserializer<'de>,
     {
         let opt = Option::<String>::deserialize(deserializer)?;
         match opt {
-            Some(s) => DateTime::parse_from_rfc3339(&s)
-                .map(|dt| Some(dt.with_timezone(&Utc)))
+            Some(s) => super::parse(&s)
+                .map(Some)
                 .map_err(serde::de::Error::custom),
             None => Ok(None),
         }
@@ -491,3 +608,37 @@ pub fn validate_identifier_string(s: &str) -> Result<(), ValidationError> {
     }
 }
 "#;
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn ut_datetime_renders_timestamp() {
+        assert_eq!(render_type(&IrTypeRef::DateTime), "Timestamp");
+    }
+
+    #[test]
+    fn ut_datetime_imports_jiff_not_chrono() {
+        let mut imports = BTreeSet::new();
+        collect_type_imports(
+            &IrTypeRef::DateTime,
+            "v2_0_1",
+            &BTreeMap::new(),
+            &mut imports,
+        );
+
+        assert!(imports.contains("use jiff::Timestamp;"), "{imports:?}");
+        assert!(
+            imports.contains("use crate::v2_0_1::helpers::datetime_rfc3339;"),
+            "{imports:?}"
+        );
+        assert!(imports.iter().all(|i| !i.contains("chrono")), "{imports:?}");
+    }
+
+    #[test]
+    fn ut_datetime_template_has_no_chrono() {
+        assert!(!DATETIME_TEMPLATE.contains("chrono"));
+        assert!(DATETIME_TEMPLATE.contains("jiff::Timestamp"));
+    }
+}

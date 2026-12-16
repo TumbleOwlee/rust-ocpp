@@ -3,8 +3,7 @@
 use crate::v2_1::datatypes::custom_data::CustomDataType;
 use crate::v2_1::helpers::datetime_rfc3339;
 use crate::v2_1::helpers::validator::validate_decimal_min_0_max_100;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 use rust_decimal::Decimal;
 use validator::Validate;
 
@@ -22,7 +21,7 @@ pub struct BatteryDataType {
         skip_serializing_if = "Option::is_none",
         with = "datetime_rfc3339::option"
     )]
-    pub production_date: Option<DateTime<Utc>>,
+    pub production_date: Option<Timestamp>,
     /// Serial number of battery.
     #[validate(length(max = 50))]
     pub serial_number: String,

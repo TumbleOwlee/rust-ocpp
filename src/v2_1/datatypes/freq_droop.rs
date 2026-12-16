@@ -2,8 +2,7 @@
 
 use crate::v2_1::datatypes::custom_data::CustomDataType;
 use crate::v2_1::helpers::datetime_rfc3339;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 use rust_decimal::Decimal;
 use validator::Validate;
 
@@ -37,7 +36,7 @@ pub struct FreqDroopType {
         skip_serializing_if = "Option::is_none",
         with = "datetime_rfc3339::option"
     )]
-    pub start_time: Option<DateTime<Utc>>,
+    pub start_time: Option<Timestamp>,
     /// Under-frequency droop per unit, uFDroop
     #[serde(with = "rust_decimal::serde::arbitrary_precision")]
     pub under_droop: Decimal,

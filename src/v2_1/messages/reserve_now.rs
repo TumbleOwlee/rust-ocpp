@@ -5,8 +5,7 @@ use crate::v2_1::datatypes::id_token::IdTokenType;
 use crate::v2_1::datatypes::status_info::StatusInfoType;
 use crate::v2_1::enumerations::reserve_now_status::ReserveNowStatusEnumType;
 use crate::v2_1::helpers::datetime_rfc3339;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 use validator::Validate;
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, Clone, PartialEq, Validate, Default)]
@@ -24,7 +23,7 @@ pub struct ReserveNowRequest {
     pub evse_id: Option<u32>,
     /// Date and time at which the reservation expires.
     #[serde(with = "datetime_rfc3339")]
-    pub expiry_date_time: DateTime<Utc>,
+    pub expiry_date_time: Timestamp,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub group_id_token: Option<IdTokenType>,
     /// Id of reservation.

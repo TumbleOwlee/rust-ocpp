@@ -5,8 +5,7 @@ use crate::v2_0_1::datatypes::id_token::IdTokenType;
 use crate::v2_0_1::datatypes::message_content::MessageContentType;
 use crate::v2_0_1::enumerations::authorization_status::AuthorizationStatusEnumType;
 use crate::v2_0_1::helpers::datetime_rfc3339;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 use validator::Validate;
 
 /// ID_ Token
@@ -24,7 +23,7 @@ pub struct IdTokenInfoType {
         skip_serializing_if = "Option::is_none",
         with = "datetime_rfc3339::option"
     )]
-    pub cache_expiry_date_time: Option<DateTime<Utc>>,
+    pub cache_expiry_date_time: Option<Timestamp>,
     /// Priority from a business point of view. Default priority is 0, The range is from -9 to 9. Higher values indicate a higher priority. The chargingPriority in &lt;&lt;transactioneventresponse,TransactionEventResponse&gt;&gt; overrules this one.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub charging_priority: Option<i32>,

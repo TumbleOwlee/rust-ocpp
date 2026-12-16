@@ -3,8 +3,7 @@
 use crate::v2_1::datatypes::custom_data::CustomDataType;
 use crate::v2_1::datatypes::report_data::ReportDataType;
 use crate::v2_1::helpers::datetime_rfc3339;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 use validator::Validate;
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, Clone, PartialEq, Validate, Default)]
@@ -14,7 +13,7 @@ pub struct NotifyReportRequest {
     pub custom_data: Option<CustomDataType>,
     /// Timestamp of the moment this message was generated at the Charging Station.
     #[serde(with = "datetime_rfc3339")]
-    pub generated_at: DateTime<Utc>,
+    pub generated_at: Timestamp,
     #[serde(skip_serializing_if = "Option::is_none")]
     #[validate(length(min = 1))]
     pub report_data: Option<Vec<ReportDataType>>,
