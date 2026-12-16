@@ -171,12 +171,17 @@ macro_rules! datetime_helper_tests {
             }
 
             #[test]
-            /// CG-R-002 — The adapter accepts `2023-01-15T23:59:60Z` and parses it as
-            /// `2023-01-15T23:59:59Z` (edge case "Leap second is clamped").
+            /// CG-R-002 — The adapter accepts second `60` at any time of day and parses it
+            /// as second `59` of the same minute, keeping a fractional part (edge case
+            /// "Leap second is clamped").
             fn it_datetime_accepts_leap_second_as_59() {
-                let value = read("2023-01-15T23:59:60Z").expect("a leap second is accepted");
-
-                assert_eq!(value.ts, at("2023-01-15T23:59:59Z"));
+                for (form, expected) in [
+                    ("2023-01-15T23:59:60Z", "2023-01-15T23:59:59Z"),
+                    ("2023-01-15T10:00:60.5Z", "2023-01-15T10:00:59.5Z"),
+                ] {
+                    let value = read(form).unwrap_or_else(|e| panic!("{form} rejected: {e}"));
+                    assert_eq!(value.ts, at(expected), "{form}");
+                }
             }
 
             #[test]

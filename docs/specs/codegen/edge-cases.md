@@ -50,10 +50,14 @@ forms would make this crate more lenient than the schemas allow.
 
 ## Leap second is clamped
 
-**What happens:** The adapter accepts `2023-01-15T23:59:60Z` and parses it as
-`2023-01-15T23:59:59Z`.
+**What happens:** The adapter accepts second `60` at any time of day and parses
+it as second `59` of the same minute. It keeps a fractional part. For example,
+`2023-01-15T23:59:60Z` becomes `2023-01-15T23:59:59Z`, and
+`2023-01-15T10:00:60.5Z` becomes `2023-01-15T10:00:59.5Z`.
 **Why:** The timestamp type has no leap-second value. Rejecting the input would
-discard a message that is valid RFC 3339.
+discard a message that is valid RFC 3339. The adapter does not check whether a
+leap second actually occurred at that instant. Crate version 4 did not check
+this either.
 **Cites:** CG-R-002
 
 ## Range is limited by the timestamp type
