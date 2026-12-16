@@ -243,6 +243,25 @@ macro_rules! datetime_helper_tests {
             }
 
             #[test]
+            /// CG-R-003 — RFC 3339 limits the offset hour to 00 to 23. An offset hour of 24
+            /// or 25 is rejected, even though the underlying parser can read it.
+            fn it_datetime_rejects_offset_hour_beyond_23() {
+                for form in [
+                    "2023-01-15T14:30:00+24:00",
+                    "2023-01-15T14:30:00-24:00",
+                    "2023-01-15T14:30:00+25:59",
+                ] {
+                    let err = read(form).expect_err(form);
+                    assert_eq!(err.classify(), serde_json::error::Category::Data, "{form}");
+                    assert!(!parse_message(&err).is_empty(), "{form}");
+                }
+
+                // The largest valid offset hour still parses.
+                let edge = read("2023-01-15T14:30:00+23:59").expect("offset hour 23 is accepted");
+                assert_eq!(edge.ts, at("2023-01-14T14:31:00Z"));
+            }
+
+            #[test]
             /// CG-R-003 — Where the parser rejects a well-shaped string, the failure carries
             /// the parser's message.
             fn it_datetime_forwards_parser_message_for_invalid_values() {

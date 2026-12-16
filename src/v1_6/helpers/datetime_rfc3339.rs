@@ -101,7 +101,15 @@ fn check_shape(input: &str) -> Result<core::ops::Range<usize>, Error> {
     match bytes.get(pos) {
         Some(b'Z' | b'z') => pos += 1,
         Some(b'+' | b'-') => {
-            pos = digits(bytes, pos + 1, 2, "an offset hour of 2 digits")?;
+            let hour = pos + 1;
+            pos = digits(bytes, hour, 2, "an offset hour of 2 digits")?;
+            // RFC 3339 limits the offset hour to 00 to 23. jiff reads up to 25.
+            if &bytes[hour..pos] > b"23".as_slice() {
+                return Err(Error::Shape {
+                    position: hour,
+                    expected: "an offset hour from 00 to 23",
+                });
+            }
             pos = literal(bytes, pos, b":", "':' in the offset")?;
             pos = digits(bytes, pos, 2, "an offset minute of 2 digits")?;
         }
