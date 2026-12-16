@@ -158,7 +158,8 @@ code — never reach `main`. Remove the worktree after the merge.
 | Task touches | Read | ID prefix |
 |---|---|---|
 | The schema-to-Rust generator in `codegen/`, and the code it emits | [`docs/specs/codegen/`](./docs/specs/codegen/) | `CG-R-*` |
-| OCPP 1.6 / 2.0.1 / 2.1 message and type behavior | *No area yet.* Gate 1 creates it — see [`docs/specs/README.md`](./docs/specs/README.md) | `OA-R-*` / `OB-R-*` / `OC-R-*` |
+| OCPP 1.6 date-time behavior | [`docs/specs/v1_6/`](./docs/specs/v1_6/) | `OA-R-*` |
+| OCPP 2.0.1 / 2.1 message and type behavior | *No area yet.* Gate 1 creates it — see [`docs/specs/README.md`](./docs/specs/README.md) | `OB-R-*` / `OC-R-*` |
 | Platforms, toolchain, performance posture, security, versioning, testing conventions | [`docs/specs/non-functional-requirements.md`](./docs/specs/non-functional-requirements.md) | `NF-R-*` |
 | Module graph, data flow, concurrency model | [`ARCHITECTURE.md`](./ARCHITECTURE.md) | — |
 | Contribution workflow, conventions | [`CONTRIBUTING.md`](./CONTRIBUTING.md) | — |
@@ -222,7 +223,7 @@ requirement-ID reminders; `.pre-commit-config.yaml` carries `fmt`, `cargo check`
 ## Scope boundaries — ask before
 
 - **Adding a dependency.** The crate is deliberately close to dependency-free (`serde`,
-  `chrono`, `rust_decimal`, `validator`). Report the finding; do not edit `Cargo.toml`.
+  `jiff`, `rust_decimal`, `validator`). Report the finding; do not edit `Cargo.toml`.
 - **Breaking the public type surface.** Renaming or removing an exported type, changing a
   field's type or optionality — semver-breaking for downstream CSMS and charging-station
   implementations.

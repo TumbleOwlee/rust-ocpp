@@ -4,8 +4,7 @@ use crate::v2_1::datatypes::charging_schedule_period::ChargingSchedulePeriodType
 use crate::v2_1::datatypes::custom_data::CustomDataType;
 use crate::v2_1::enumerations::charging_rate_unit::ChargingRateUnitEnumType;
 use crate::v2_1::helpers::datetime_rfc3339;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 use validator::Validate;
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, Clone, PartialEq, Validate, Default)]
@@ -20,7 +19,7 @@ pub struct CompositeScheduleType {
     #[validate(range(min = 0))]
     pub evse_id: u32,
     #[serde(with = "datetime_rfc3339")]
-    pub schedule_start: DateTime<Utc>,
+    pub schedule_start: Timestamp,
 }
 
 static_assertions::assert_impl_all!(CompositeScheduleType: serde::Serialize, serde::de::DeserializeOwned, Clone, core::fmt::Debug, PartialEq, Default, validator::Validate);

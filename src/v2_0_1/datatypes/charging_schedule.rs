@@ -5,8 +5,7 @@ use crate::v2_0_1::datatypes::custom_data::CustomDataType;
 use crate::v2_0_1::datatypes::sales_tariff::SalesTariffType;
 use crate::v2_0_1::enumerations::charging_rate_unit::ChargingRateUnitEnumType;
 use crate::v2_0_1::helpers::datetime_rfc3339;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 use rust_decimal::Decimal;
 use validator::Validate;
 
@@ -47,7 +46,7 @@ pub struct ChargingScheduleType {
         skip_serializing_if = "Option::is_none",
         with = "datetime_rfc3339::option"
     )]
-    pub start_schedule: Option<DateTime<Utc>>,
+    pub start_schedule: Option<Timestamp>,
 }
 
 static_assertions::assert_impl_all!(ChargingScheduleType: serde::Serialize, serde::de::DeserializeOwned, Clone, core::fmt::Debug, PartialEq, Default, validator::Validate);

@@ -3,7 +3,7 @@ name = "rust-ocpp"
 description = "ocpp 1.6, 2.0.1 and 2.1 libraries"
 readme = "README.md"
 license = "MIT OR Apache-2.0"
-version = "4.0.0"
+version = "5.0.0"
 authors = ["Tommy Malmqvist <tommy.malmqvist@codelabs.se", "David Loewe <49597367+TumbleOwlee@users.noreply.github.com>"]
 homepage = "https://codelabs.se/"
 repository = "https://github.com/tumbleowlee/rust-ocpp"
@@ -28,20 +28,15 @@ all-features = true
 [features]
 # No default feature, so each version must be explicitly enabled
 v1_6 = []
-v2_0_1 = []
-v2_1 = []
+v2_0_1 = ["dep:static_assertions"]
+v2_1 = ["dep:static_assertions"]
 
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
 serde = { version = "1", default-features = false, features = ["derive"] }
-chrono = { version = "0.4.46", default-features = false, features = [
-    "now",
-    "serde",
-    "alloc",
-] }
-uuid = { version = "1", default-features = false, features = ["v4"] }
+jiff = { version = "1", default-features = false, features = ["std"] }
 validator = { version = "0.21.0", default-features = false, features = [
     "derive",
 ] }
@@ -49,12 +44,10 @@ regex = "1.13.2"
 rust_decimal = { version = "1.43.0", features = [
     "serde-with-arbitrary-precision",
 ] }
-rust_decimal_macros = "1.40.0"
 serde_json = "1"
-lazy_static = "1.5"
-static_assertions = "1.1.0"
+static_assertions = { version = "1.1.0", optional = true }
 
 [dev-dependencies]
-chrono = { version = "0.4.46", default-features = false, features = ["clock"] }
+rust_decimal_macros = "1.40.0"
 mockall = "0.15.0"
 jsonschema = "0.66.1"

@@ -2,8 +2,7 @@
 
 use crate::v2_0_1::datatypes::custom_data::CustomDataType;
 use crate::v2_0_1::helpers::datetime_rfc3339;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 use validator::Validate;
 
 /// Firmware
@@ -22,7 +21,7 @@ pub struct FirmwareType {
         skip_serializing_if = "Option::is_none",
         with = "datetime_rfc3339::option"
     )]
-    pub install_date_time: Option<DateTime<Utc>>,
+    pub install_date_time: Option<Timestamp>,
     /// Firmware. Location. URI
     /// urn:x-enexis:ecdm:uid:1:569460
     /// URI defining the origin of the firmware.
@@ -32,7 +31,7 @@ pub struct FirmwareType {
     /// urn:x-enexis:ecdm:uid:1:569461
     /// Date and time at which the firmware shall be retrieved.
     #[serde(with = "datetime_rfc3339")]
-    pub retrieve_date_time: DateTime<Utc>,
+    pub retrieve_date_time: Timestamp,
     /// Firmware. Signature. Signature
     /// urn:x-enexis:ecdm:uid:1:569464
     /// Base64 encoded firmware signature.

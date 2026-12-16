@@ -6,8 +6,7 @@ use crate::v2_1::enumerations::charging_profile_kind::ChargingProfileKindEnumTyp
 use crate::v2_1::enumerations::charging_profile_purpose::ChargingProfilePurposeEnumType;
 use crate::v2_1::enumerations::recurrency_kind::RecurrencyKindEnumType;
 use crate::v2_1::helpers::datetime_rfc3339;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 use validator::Validate;
 
 /// A ChargingProfile consists of 1 to 3 ChargingSchedules with a list of ChargingSchedulePeriods, describing the amount of power or current that can be delivered per time interval.
@@ -34,7 +33,7 @@ pub struct ChargingProfileType {
         skip_serializing_if = "Option::is_none",
         with = "datetime_rfc3339::option"
     )]
-    pub dyn_update_time: Option<DateTime<Utc>>,
+    pub dyn_update_time: Option<Timestamp>,
     /// Id of ChargingProfile. Unique within charging station. Id can have a negative value. This is useful to distinguish charging profiles from an external actor (external constraints) from charging profiles received from CSMS.
     pub id: i32,
     /// *(2.1)* When set to true this charging profile will not be valid anymore after being offline for more than _maxOfflineDuration_. +
@@ -66,14 +65,14 @@ pub struct ChargingProfileType {
         skip_serializing_if = "Option::is_none",
         with = "datetime_rfc3339::option"
     )]
-    pub valid_from: Option<DateTime<Utc>>,
+    pub valid_from: Option<Timestamp>,
     /// Point in time at which the profile stops to be valid. If absent, the profile is valid until it is replaced by another profile.
     #[serde(
         default,
         skip_serializing_if = "Option::is_none",
         with = "datetime_rfc3339::option"
     )]
-    pub valid_to: Option<DateTime<Utc>>,
+    pub valid_to: Option<Timestamp>,
 }
 
 static_assertions::assert_impl_all!(ChargingProfileType: serde::Serialize, serde::de::DeserializeOwned, Clone, core::fmt::Debug, PartialEq, Default, validator::Validate);

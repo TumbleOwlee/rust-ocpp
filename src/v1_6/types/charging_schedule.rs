@@ -1,4 +1,4 @@
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use rust_decimal::Decimal;
 
 use super::{ChargingRateUnitType, ChargingSchedulePeriod};
@@ -11,8 +11,12 @@ pub struct ChargingSchedule {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub duration: Option<i32>,
     /// Optional. Starting point of an absolute schedule. If absent the schedule will be relative to start of charging.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub start_schedule: Option<DateTime<Utc>>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        with = "crate::v1_6::helpers::datetime_rfc3339::option"
+    )]
+    pub start_schedule: Option<Timestamp>,
     /// Required. The unit of measure Limit is expressed in.
     pub charging_rate_unit: ChargingRateUnitType,
     /// Required. List of ChargingSchedulePeriod elements defining maximum power or current usage over time. The startSchedule of the first ChargingSchedulePeriod SHALL always be 0.

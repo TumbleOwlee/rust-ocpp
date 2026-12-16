@@ -2,8 +2,7 @@
 
 use crate::v2_1::datatypes::custom_data::CustomDataType;
 use crate::v2_1::helpers::datetime_rfc3339;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, Clone, PartialEq, Default)]
 #[serde(rename_all = "camelCase")]
@@ -19,7 +18,7 @@ static_assertions::assert_impl_all!(HeartbeatRequest: serde::Serialize, serde::d
 pub struct HeartbeatResponse {
     /// Contains the current time of the CSMS.
     #[serde(with = "datetime_rfc3339")]
-    pub current_time: DateTime<Utc>,
+    pub current_time: Timestamp,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub custom_data: Option<CustomDataType>,
 }

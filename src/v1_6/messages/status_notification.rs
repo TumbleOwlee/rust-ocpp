@@ -1,6 +1,6 @@
 use crate::v1_6::types::{ChargePointErrorCode, ChargePointStatus};
 
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use validator::Validate;
 
 /// This contains the field definition of the StatusNotification.req PDU sent by the Charge Point to the Central System. See also Status Notification
@@ -18,8 +18,12 @@ pub struct StatusNotificationRequest {
     /// Required. This contains the current status of the Charge Point.
     pub status: ChargePointStatus,
     /// Optional. The time for which the status is reported. If absent time of receipt of the message will be assumed.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub timestamp: Option<DateTime<Utc>>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        with = "crate::v1_6::helpers::datetime_rfc3339::option"
+    )]
+    pub timestamp: Option<Timestamp>,
     /// Optional. This identifies the vendor-specific implementation.
     #[serde(skip_serializing_if = "Option::is_none")]
     #[validate(length(min = 1, max = 255))]

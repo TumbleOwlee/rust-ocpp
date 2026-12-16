@@ -5,8 +5,7 @@ use crate::v2_0_1::datatypes::custom_data::CustomDataType;
 use crate::v2_0_1::datatypes::dc_charging_parameters::DCChargingParametersType;
 use crate::v2_0_1::enumerations::energy_transfer_mode::EnergyTransferModeEnumType;
 use crate::v2_0_1::helpers::datetime_rfc3339;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 
 /// Charging_ Needs
 /// urn:x-oca:ocpp:uid:2:233249
@@ -27,7 +26,7 @@ pub struct ChargingNeedsType {
         skip_serializing_if = "Option::is_none",
         with = "datetime_rfc3339::option"
     )]
-    pub departure_time: Option<DateTime<Utc>>,
+    pub departure_time: Option<Timestamp>,
     pub requested_energy_transfer: EnergyTransferModeEnumType,
 }
 

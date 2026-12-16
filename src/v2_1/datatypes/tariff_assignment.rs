@@ -3,8 +3,7 @@
 use crate::v2_1::datatypes::custom_data::CustomDataType;
 use crate::v2_1::enumerations::tariff_kind::TariffKindEnumType;
 use crate::v2_1::helpers::datetime_rfc3339;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 use validator::Validate;
 
 /// Shows assignment of tariffs to EVSE or IdToken.
@@ -30,7 +29,7 @@ pub struct TariffAssignmentType {
         skip_serializing_if = "Option::is_none",
         with = "datetime_rfc3339::option"
     )]
-    pub valid_from: Option<DateTime<Utc>>,
+    pub valid_from: Option<Timestamp>,
 }
 
 static_assertions::assert_impl_all!(TariffAssignmentType: serde::Serialize, serde::de::DeserializeOwned, Clone, core::fmt::Debug, PartialEq, Default, validator::Validate);

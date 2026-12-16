@@ -1,6 +1,6 @@
 use crate::v1_6::types::{IdTagInfo, MeterValue, Reason};
 
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use validator::Validate;
 
 /// This contains the field definition of the StopTransaction.req PDU sent by the Charge Point to the Central System. See also Stop Transaction
@@ -14,7 +14,8 @@ pub struct StopTransactionRequest {
     /// Optional. Only filled in when request applies to a specific connector.
     pub meter_stop: i32,
     /// Required. This contains the date and time on which the transaction is stopped.
-    pub timestamp: DateTime<Utc>,
+    #[serde(with = "crate::v1_6::helpers::datetime_rfc3339")]
+    pub timestamp: Timestamp,
     /// Required. This contains the transaction-id as received by the StartTransactionResponse
     pub transaction_id: i32,
     /// Optional. This contains the reason why the transaction was stopped. MAY only be omitted when the Reason is "Local".

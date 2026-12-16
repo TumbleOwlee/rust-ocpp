@@ -2,8 +2,7 @@
 
 use crate::v2_1::datatypes::custom_data::CustomDataType;
 use crate::v2_1::helpers::datetime_rfc3339;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 use validator::Validate;
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, Clone, PartialEq, Validate, Default)]
@@ -23,7 +22,7 @@ pub struct NotifyDERStartStopRequest {
     pub superseded_ids: Option<Vec<String>>,
     /// Time of start or end of event.
     #[serde(with = "datetime_rfc3339")]
-    pub timestamp: DateTime<Utc>,
+    pub timestamp: Timestamp,
 }
 
 static_assertions::assert_impl_all!(NotifyDERStartStopRequest: serde::Serialize, serde::de::DeserializeOwned, Clone, core::fmt::Debug, PartialEq, Default, validator::Validate);

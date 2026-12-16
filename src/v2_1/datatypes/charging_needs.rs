@@ -10,8 +10,7 @@ use crate::v2_1::enumerations::control_mode::ControlModeEnumType;
 use crate::v2_1::enumerations::energy_transfer_mode::EnergyTransferModeEnumType;
 use crate::v2_1::enumerations::mobility_needs_mode::MobilityNeedsModeEnumType;
 use crate::v2_1::helpers::datetime_rfc3339;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 use validator::Validate;
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, Clone, PartialEq, Validate, Default)]
@@ -37,7 +36,7 @@ pub struct ChargingNeedsType {
         skip_serializing_if = "Option::is_none",
         with = "datetime_rfc3339::option"
     )]
-    pub departure_time: Option<DateTime<Utc>>,
+    pub departure_time: Option<Timestamp>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub der_charging_parameters: Option<DERChargingParametersType>,
     #[serde(skip_serializing_if = "Option::is_none")]

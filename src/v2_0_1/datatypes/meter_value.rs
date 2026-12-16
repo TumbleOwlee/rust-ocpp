@@ -3,8 +3,7 @@
 use crate::v2_0_1::datatypes::custom_data::CustomDataType;
 use crate::v2_0_1::datatypes::sampled_value::SampledValueType;
 use crate::v2_0_1::helpers::datetime_rfc3339;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 use validator::Validate;
 
 /// Meter_ Value
@@ -21,7 +20,7 @@ pub struct MeterValueType {
     /// urn:x-oca:ocpp:uid:1:569259
     /// Timestamp for measured value(s).
     #[serde(with = "datetime_rfc3339")]
-    pub timestamp: DateTime<Utc>,
+    pub timestamp: Timestamp,
 }
 
 static_assertions::assert_impl_all!(MeterValueType: serde::Serialize, serde::de::DeserializeOwned, Clone, core::fmt::Debug, PartialEq, Default, validator::Validate);

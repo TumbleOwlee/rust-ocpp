@@ -6,8 +6,7 @@ use crate::v2_1::datatypes::variable::VariableType;
 use crate::v2_1::enumerations::event_notification::EventNotificationEnumType;
 use crate::v2_1::enumerations::event_trigger::EventTriggerEnumType;
 use crate::v2_1::helpers::datetime_rfc3339;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 use validator::Validate;
 
 /// Class to report an event notification for a component-variable.
@@ -47,7 +46,7 @@ pub struct EventDataType {
     pub tech_info: Option<String>,
     /// Timestamp of the moment the report was generated.
     #[serde(with = "datetime_rfc3339")]
-    pub timestamp: DateTime<Utc>,
+    pub timestamp: Timestamp,
     /// If an event notification is linked to a specific transaction, this field can be used to specify its transactionId.
     #[serde(skip_serializing_if = "Option::is_none")]
     #[validate(length(max = 36))]

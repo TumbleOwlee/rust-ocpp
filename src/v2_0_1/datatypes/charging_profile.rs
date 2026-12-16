@@ -6,8 +6,7 @@ use crate::v2_0_1::enumerations::charging_profile_kind::ChargingProfileKindEnumT
 use crate::v2_0_1::enumerations::charging_profile_purpose::ChargingProfilePurposeEnumType;
 use crate::v2_0_1::enumerations::recurrency_kind::RecurrencyKindEnumType;
 use crate::v2_0_1::helpers::datetime_rfc3339;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 use validator::Validate;
 
 /// Charging_ Profile
@@ -44,7 +43,7 @@ pub struct ChargingProfileType {
         skip_serializing_if = "Option::is_none",
         with = "datetime_rfc3339::option"
     )]
-    pub valid_from: Option<DateTime<Utc>>,
+    pub valid_from: Option<Timestamp>,
     /// Charging_ Profile. Valid_ To. Date_ Time
     /// urn:x-oca:ocpp:uid:1:569235
     /// Point in time at which the profile stops to be valid. If absent, the profile is valid until it is replaced by another profile.
@@ -53,7 +52,7 @@ pub struct ChargingProfileType {
         skip_serializing_if = "Option::is_none",
         with = "datetime_rfc3339::option"
     )]
-    pub valid_to: Option<DateTime<Utc>>,
+    pub valid_to: Option<Timestamp>,
 }
 
 static_assertions::assert_impl_all!(ChargingProfileType: serde::Serialize, serde::de::DeserializeOwned, Clone, core::fmt::Debug, PartialEq, Default, validator::Validate);

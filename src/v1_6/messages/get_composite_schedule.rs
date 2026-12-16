@@ -1,4 +1,4 @@
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 
 use crate::v1_6::types::{ChargingRateUnitType, ChargingSchedule, GetCompositeScheduleStatus};
 
@@ -25,8 +25,12 @@ pub struct GetCompositeScheduleResponse {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub connector_id: Option<i32>,
     /// Optional. Time. Periods contained in the charging profile are relative to this point in time. If status is "Rejected", this field may be absent.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub schedule_start: Option<DateTime<Utc>>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        with = "crate::v1_6::helpers::datetime_rfc3339::option"
+    )]
+    pub schedule_start: Option<Timestamp>,
     /// Optional. Planned Composite Charging Schedule, the energy consumption over time. Always relative to ScheduleStart. If status is "Rejected", this field may be absent.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub charging_schedule: Option<ChargingSchedule>,

@@ -72,7 +72,7 @@ mod tests {
         ReservationStatus, ResetRequestStatus, ResetResponseStatus, SampledValue,
         TriggerMessageStatus, UnlockStatus, UpdateStatus, UpdateType,
     };
-    use chrono::Utc;
+
     use jsonschema::Validator;
     use rust_decimal_macros::dec;
 
@@ -99,7 +99,7 @@ mod tests {
     fn validate_authorize_response() {
         let test = AuthorizeResponse {
             id_tag_info: IdTagInfo {
-                expiry_date: Some(Utc::now()),
+                expiry_date: Some(jiff::Timestamp::now()),
                 parent_id_tag: Some("".to_string()),
                 status: AuthorizationStatus::Accepted,
             },
@@ -148,7 +148,7 @@ mod tests {
     #[test]
     fn validate_boot_notification_response() {
         let test = BootNotificationResponse {
-            current_time: Utc::now(),
+            current_time: jiff::Timestamp::now(),
             interval: 0,
             status: RegistrationStatus::Accepted,
         };
@@ -496,10 +496,10 @@ mod tests {
         let test = GetCompositeScheduleResponse {
             status: GetCompositeScheduleStatus::Accepted,
             connector_id: Some(1),
-            schedule_start: Some(Utc::now()),
+            schedule_start: Some(jiff::Timestamp::now()),
             charging_schedule: Some(ChargingSchedule {
                 duration: Some(1),
-                start_schedule: Some(Utc::now()),
+                start_schedule: Some(jiff::Timestamp::now()),
                 charging_rate_unit: ChargingRateUnitType::W,
                 charging_schedule_period: vec![ChargingSchedulePeriod {
                     start_period: 0,
@@ -572,8 +572,8 @@ mod tests {
             location: "https://codelabs.se/".to_string(),
             retries: Some(1),
             retry_interval: Some(1),
-            start_time: Some(Utc::now()),
-            stop_time: Some(Utc::now()),
+            start_time: Some(jiff::Timestamp::now()),
+            stop_time: Some(jiff::Timestamp::now()),
         };
 
         let schema = include_str!("schemas/v1.6/json/GetDiagnostics.json");
@@ -660,7 +660,7 @@ mod tests {
     #[test]
     fn validate_heartbeat_response() {
         let test = HeartbeatResponse {
-            current_time: Utc::now(),
+            current_time: jiff::Timestamp::now(),
         };
 
         let schema = include_str!("schemas/v1.6/json/HeartbeatResponse.json");
@@ -682,7 +682,7 @@ mod tests {
             connector_id: 0,
             transaction_id: None,
             meter_value: vec![MeterValue {
-                timestamp: Utc::now(),
+                timestamp: jiff::Timestamp::now(),
                 sampled_value: vec![SampledValue {
                     value: "".to_string(),
                     context: None,
@@ -805,7 +805,7 @@ mod tests {
     fn validate_reserve_now() {
         let test = ReserveNowRequest {
             connector_id: 0,
-            expiry_date: Utc::now(),
+            expiry_date: jiff::Timestamp::now(),
             id_tag: "".to_string(),
             parent_id_tag: None,
             reservation_id: 0,
@@ -987,7 +987,7 @@ mod tests {
             id_tag: "".to_string(),
             meter_start: 0,
             reservation_id: None,
-            timestamp: Utc::now(),
+            timestamp: jiff::Timestamp::now(),
         };
 
         let schema = include_str!("schemas/v1.6/json/StartTransaction.json");
@@ -1034,7 +1034,7 @@ mod tests {
             error_code: ChargePointErrorCode::ConnectorLockFailure,
             info: None,
             status: ChargePointStatus::Available,
-            timestamp: Some(Utc::now()),
+            timestamp: Some(jiff::Timestamp::now()),
             vendor_id: None,
             vendor_error_code: None,
         };
@@ -1074,7 +1074,7 @@ mod tests {
         let test = StopTransactionRequest {
             id_tag: None,
             meter_stop: 0,
-            timestamp: Utc::now(),
+            timestamp: jiff::Timestamp::now(),
             transaction_id: 0,
             reason: None,
             transaction_data: None,
@@ -1196,7 +1196,7 @@ mod tests {
         let test = UpdateFirmwareRequest {
             location: "https://codelabs.se".to_string(),
             retries: None,
-            retrieve_date: Utc::now(),
+            retrieve_date: jiff::Timestamp::now(),
             retry_interval: None,
         };
 

@@ -3,8 +3,7 @@
 use crate::v2_1::datatypes::custom_data::CustomDataType;
 use crate::v2_1::datatypes::ev_power_schedule_entry::EVPowerScheduleEntryType;
 use crate::v2_1::helpers::datetime_rfc3339;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 use validator::Validate;
 
 /// *(2.1)* Schedule of EV energy offer.
@@ -17,7 +16,7 @@ pub struct EVPowerScheduleType {
     pub ev_power_schedule_entries: Vec<EVPowerScheduleEntryType>,
     /// The time that defines the starting point for the EVEnergyOffer.
     #[serde(with = "datetime_rfc3339")]
-    pub time_anchor: DateTime<Utc>,
+    pub time_anchor: Timestamp,
 }
 
 static_assertions::assert_impl_all!(EVPowerScheduleType: serde::Serialize, serde::de::DeserializeOwned, Clone, core::fmt::Debug, PartialEq, Default, validator::Validate);

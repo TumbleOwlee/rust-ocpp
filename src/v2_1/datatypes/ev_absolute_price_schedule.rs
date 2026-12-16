@@ -3,8 +3,7 @@
 use crate::v2_1::datatypes::custom_data::CustomDataType;
 use crate::v2_1::datatypes::ev_absolute_price_schedule_entry::EVAbsolutePriceScheduleEntryType;
 use crate::v2_1::helpers::datetime_rfc3339;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 use validator::Validate;
 
 /// *(2.1)* Price schedule of EV energy offer.
@@ -23,7 +22,7 @@ pub struct EVAbsolutePriceScheduleType {
     pub price_algorithm: String,
     /// Starting point in time of the EVEnergyOffer.
     #[serde(with = "datetime_rfc3339")]
-    pub time_anchor: DateTime<Utc>,
+    pub time_anchor: Timestamp,
 }
 
 static_assertions::assert_impl_all!(EVAbsolutePriceScheduleType: serde::Serialize, serde::de::DeserializeOwned, Clone, core::fmt::Debug, PartialEq, Default, validator::Validate);

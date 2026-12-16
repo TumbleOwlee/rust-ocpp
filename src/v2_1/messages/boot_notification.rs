@@ -6,8 +6,7 @@ use crate::v2_1::datatypes::status_info::StatusInfoType;
 use crate::v2_1::enumerations::boot_reason::BootReasonEnumType;
 use crate::v2_1::enumerations::registration_status::RegistrationStatusEnumType;
 use crate::v2_1::helpers::datetime_rfc3339;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, Clone, PartialEq, Default)]
 #[serde(rename_all = "camelCase")]
@@ -25,7 +24,7 @@ static_assertions::assert_impl_all!(BootNotificationRequest: serde::Serialize, s
 pub struct BootNotificationResponse {
     /// This contains the CSMS’s current time.
     #[serde(with = "datetime_rfc3339")]
-    pub current_time: DateTime<Utc>,
+    pub current_time: Timestamp,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub custom_data: Option<CustomDataType>,
     /// When &lt;&lt;cmn_registrationstatusenumtype,Status&gt;&gt; is Accepted, this contains the heartbeat interval in seconds. If the CSMS returns something other than Accepted, the value of the interval field indicates the minimum wait time before sending a next BootNotification request.

@@ -7,8 +7,7 @@ use crate::v2_1::datatypes::price_rule_stack::PriceRuleStackType;
 use crate::v2_1::datatypes::rational_number::RationalNumberType;
 use crate::v2_1::datatypes::tax_rule::TaxRuleType;
 use crate::v2_1::helpers::datetime_rfc3339;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 use validator::Validate;
 
 /// The AbsolutePriceScheduleType is modeled after the same type that is defined in ISO 15118-20, such that if it is supplied by an EMSP as a signed EXI message, the conversion from EXI to JSON (in OCPP) and back to EXI (for ISO 15118-20) does not change the digest and therefore does not invalidate the signature.
@@ -52,7 +51,7 @@ pub struct AbsolutePriceScheduleType {
     pub tax_rules: Option<Vec<TaxRuleType>>,
     /// Starting point of price schedule.
     #[serde(with = "datetime_rfc3339")]
-    pub time_anchor: DateTime<Utc>,
+    pub time_anchor: Timestamp,
 }
 
 static_assertions::assert_impl_all!(AbsolutePriceScheduleType: serde::Serialize, serde::de::DeserializeOwned, Clone, core::fmt::Debug, PartialEq, Default, validator::Validate);

@@ -224,7 +224,6 @@ mod tests {
     use crate::v2_0_1::messages::{UnlockConnectorRequest, UnlockConnectorResponse};
     use crate::v2_0_1::messages::{UnpublishFirmwareRequest, UnpublishFirmwareResponse};
     use crate::v2_0_1::messages::{UpdateFirmwareRequest, UpdateFirmwareResponse};
-    use chrono::Utc;
     use jsonschema::Validator;
     use rust_decimal_macros::dec;
 
@@ -275,7 +274,7 @@ mod tests {
             id_token_info: IdTokenInfoType {
                 custom_data: None,
                 status: AuthorizationStatusEnumType::Accepted,
-                cache_expiry_date_time: Some(Utc::now()),
+                cache_expiry_date_time: Some(jiff::Timestamp::now()),
                 charging_priority: Some(1),
                 language1: Some("English".to_string()),
                 evse_id: Some(vec![1]),
@@ -349,7 +348,7 @@ mod tests {
     fn validate_boot_notification_response() {
         let test = BootNotificationResponse {
             custom_data: None,
-            current_time: Utc::now(),
+            current_time: jiff::Timestamp::now(),
             interval: 10,
             status: RegistrationStatusEnumType::Accepted,
             status_info: Some(StatusInfoType {
@@ -1223,7 +1222,7 @@ mod tests {
                 custom_data: None,
                 evse_id: 0,
                 duration: 0,
-                schedule_start: Utc::now(),
+                schedule_start: jiff::Timestamp::now(),
                 charging_rate_unit: ChargingRateUnitEnumType::W,
                 charging_schedule_period: vec![ChargingSchedulePeriodType {
                     custom_data: None,
@@ -1405,8 +1404,8 @@ mod tests {
             log: LogParametersType {
                 custom_data: None,
                 remote_location: "remote_location".to_string(),
-                oldest_timestamp: Some(Utc::now()),
-                latest_timestamp: Some(Utc::now()),
+                oldest_timestamp: Some(jiff::Timestamp::now()),
+                latest_timestamp: Some(jiff::Timestamp::now()),
             },
         };
         let schema = include_str!("schemas/v2.0.1/GetLogRequest.json");
@@ -1711,7 +1710,7 @@ mod tests {
     fn validate_heartbeat_response() {
         let test = HeartbeatResponse {
             custom_data: None,
-            current_time: Utc::now(),
+            current_time: jiff::Timestamp::now(),
         };
         let schema = include_str!("schemas/v2.0.1/HeartbeatResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
@@ -1813,7 +1812,7 @@ mod tests {
             evse_id: 0,
             meter_value: vec![MeterValueType {
                 custom_data: None,
-                timestamp: Utc::now(),
+                timestamp: jiff::Timestamp::now(),
                 sampled_value: vec![SampledValueType {
                     custom_data: None,
                     value: dec!(0.0),
@@ -1878,7 +1877,7 @@ mod tests {
             charging_schedule: Some(vec![ChargingScheduleType {
                 custom_data: None,
                 id: 0,
-                start_schedule: Some(Utc::now()),
+                start_schedule: Some(jiff::Timestamp::now()),
                 duration: Some(10),
                 charging_rate_unit: ChargingRateUnitEnumType::W,
                 min_charging_rate: Some(dec!(10.0)),
@@ -1952,7 +1951,7 @@ mod tests {
             data: "".to_string(),
             tbc: Some(false),
             seq_no: 0,
-            generated_at: Utc::now(),
+            generated_at: jiff::Timestamp::now(),
             request_id: 0,
         };
         let schema = include_str!("schemas/v2.0.1/NotifyCustomerInformationRequest.json");
@@ -1995,8 +1994,8 @@ mod tests {
                 id: 0,
                 priority: MessagePriorityEnumType::AlwaysFront,
                 state: Some(MessageStateEnumType::Charging),
-                start_date_time: Some(Utc::now()),
-                end_date_time: Some(Utc::now()),
+                start_date_time: Some(jiff::Timestamp::now()),
+                end_date_time: Some(jiff::Timestamp::now()),
                 transaction_id: Some("transaction_id".to_string()),
                 message: MessageContentType {
                     custom_data: None,
@@ -2054,7 +2053,7 @@ mod tests {
             charging_needs: ChargingNeedsType {
                 custom_data: None,
                 requested_energy_transfer: EnergyTransferModeEnumType::DC,
-                departure_time: Some(Utc::now()),
+                departure_time: Some(jiff::Timestamp::now()),
                 ac_charging_parameters: Some(ACChargingParametersType {
                     custom_data: None,
                     energy_amount: 1,
@@ -2116,12 +2115,12 @@ mod tests {
     fn validate_notify_ev_charging_schedule_request() {
         let test = NotifyEVChargingScheduleRequest {
             custom_data: None,
-            time_base: Utc::now(),
+            time_base: jiff::Timestamp::now(),
             evse_id: 0,
             charging_schedule: ChargingScheduleType {
                 custom_data: None,
                 id: 0,
-                start_schedule: Some(Utc::now()),
+                start_schedule: Some(jiff::Timestamp::now()),
                 duration: Some(0),
                 charging_rate_unit: ChargingRateUnitEnumType::W,
                 min_charging_rate: Some(dec!(0.0)),
@@ -2200,13 +2199,13 @@ mod tests {
     fn validate_notify_event_request() {
         let test = NotifyEventRequest {
             custom_data: None,
-            generated_at: Utc::now(),
+            generated_at: jiff::Timestamp::now(),
             tbc: Some(false),
             seq_no: 0,
             event_data: vec![EventDataType {
                 custom_data: None,
                 event_id: 0,
-                timestamp: Utc::now(),
+                timestamp: jiff::Timestamp::now(),
                 trigger: EventTriggerEnumType::Alerting,
                 cause: Some(0),
                 actual_value: "".to_string(),
@@ -2269,7 +2268,7 @@ mod tests {
             request_id: 0,
             tbc: Some(true),
             seq_no: 0,
-            generated_at: Utc::now(),
+            generated_at: jiff::Timestamp::now(),
             monitor: Some(vec![MonitoringDataType {
                 custom_data: None,
                 component: ComponentType {
@@ -2440,7 +2439,7 @@ mod tests {
             request_id: 0,
             tbc: Some(false),
             seq_no: 0,
-            generated_at: Utc::now(),
+            generated_at: jiff::Timestamp::now(),
             report_data: Some(vec![ReportDataType {
                 custom_data: None,
                 component: ComponentType {
@@ -2606,13 +2605,13 @@ mod tests {
                     ChargingProfilePurposeEnumType::ChargingStationExternalConstraints,
                 charging_profile_kind: ChargingProfileKindEnumType::Absolute,
                 recurrency_kind: Some(RecurrencyKindEnumType::Daily),
-                valid_from: Some(Utc::now()),
-                valid_to: Some(Utc::now()),
+                valid_from: Some(jiff::Timestamp::now()),
+                valid_to: Some(jiff::Timestamp::now()),
                 transaction_id: Some("transaction_id".to_string()),
                 charging_schedule: vec![ChargingScheduleType {
                     custom_data: None,
                     id: 0,
-                    start_schedule: Some(Utc::now()),
+                    start_schedule: Some(jiff::Timestamp::now()),
                     duration: Some(1),
                     charging_rate_unit: ChargingRateUnitEnumType::W,
                     min_charging_rate: Some(dec!(1.0)),
@@ -2704,13 +2703,13 @@ mod tests {
                     ChargingProfilePurposeEnumType::ChargingStationExternalConstraints,
                 charging_profile_kind: ChargingProfileKindEnumType::Absolute,
                 recurrency_kind: Some(RecurrencyKindEnumType::Daily),
-                valid_from: Some(Utc::now()),
-                valid_to: Some(Utc::now()),
+                valid_from: Some(jiff::Timestamp::now()),
+                valid_to: Some(jiff::Timestamp::now()),
                 transaction_id: Some("transaction_id".to_string()),
                 charging_schedule: vec![ChargingScheduleType {
                     custom_data: None,
                     id: 0,
-                    start_schedule: Some(Utc::now()),
+                    start_schedule: Some(jiff::Timestamp::now()),
                     duration: Some(1),
                     charging_rate_unit: ChargingRateUnitEnumType::W,
                     min_charging_rate: Some(dec!(0.1)),
@@ -2881,7 +2880,7 @@ mod tests {
         let test = ReserveNowRequest {
             custom_data: None,
             id: 0,
-            expiry_date_time: Utc::now(),
+            expiry_date_time: jiff::Timestamp::now(),
             connector_type: Some(ConnectorEnumType::CCCS1),
             evse_id: Some(0),
             id_token: IdTokenType {
@@ -2991,7 +2990,7 @@ mod tests {
         let test = SecurityEventNotificationRequest {
             custom_data: None,
             kind: "".to_string(),
-            timestamp: Utc::now(),
+            timestamp: jiff::Timestamp::now(),
             tech_info: Some("".to_string()),
         };
         let schema = include_str!("schemas/v2.0.1/SecurityEventNotificationRequest.json");
@@ -3034,7 +3033,7 @@ mod tests {
                 id_token_info: Some(IdTokenInfoType {
                     custom_data: None,
                     status: AuthorizationStatusEnumType::Accepted,
-                    cache_expiry_date_time: Some(Utc::now()),
+                    cache_expiry_date_time: Some(jiff::Timestamp::now()),
                     charging_priority: Some(0),
                     language1: Some("lang1".to_string()),
                     evse_id: Some(vec![1, 2, 3]),
@@ -3118,13 +3117,13 @@ mod tests {
                     ChargingProfilePurposeEnumType::ChargingStationExternalConstraints,
                 charging_profile_kind: ChargingProfileKindEnumType::Absolute,
                 recurrency_kind: Some(RecurrencyKindEnumType::Daily),
-                valid_from: Some(Utc::now()),
-                valid_to: Some(Utc::now()),
+                valid_from: Some(jiff::Timestamp::now()),
+                valid_to: Some(jiff::Timestamp::now()),
                 transaction_id: Some("".to_string()),
                 charging_schedule: vec![ChargingScheduleType {
                     custom_data: None,
                     id: 0,
-                    start_schedule: Some(Utc::now()),
+                    start_schedule: Some(jiff::Timestamp::now()),
                     duration: Some(0),
                     charging_rate_unit: ChargingRateUnitEnumType::W,
                     min_charging_rate: Some(dec!(0.0)),
@@ -3209,8 +3208,8 @@ mod tests {
                 id: 0,
                 priority: MessagePriorityEnumType::AlwaysFront,
                 state: Some(MessageStateEnumType::Charging),
-                start_date_time: Some(Utc::now()),
-                end_date_time: Some(Utc::now()),
+                start_date_time: Some(jiff::Timestamp::now()),
+                end_date_time: Some(jiff::Timestamp::now()),
                 transaction_id: Some("".to_string()),
                 message: MessageContentType {
                     custom_data: None,
@@ -3639,7 +3638,7 @@ mod tests {
     fn validate_status_notification_request() {
         let test = StatusNotificationRequest {
             custom_data: None,
-            timestamp: Utc::now(),
+            timestamp: jiff::Timestamp::now(),
             connector_status: ConnectorStatusEnumType::Available,
             evse_id: 0,
             connector_id: 0,
@@ -3678,7 +3677,7 @@ mod tests {
         let test = TransactionEventRequest {
             custom_data: None,
             event_type: TransactionEventEnumType::Ended,
-            timestamp: Utc::now(),
+            timestamp: jiff::Timestamp::now(),
             trigger_reason: TriggerReasonEnumType::Authorized,
             seq_no: 0,
             offline: Some(false),
@@ -3710,7 +3709,7 @@ mod tests {
             }),
             meter_value: Some(vec![MeterValueType {
                 custom_data: None,
-                timestamp: Utc::now(),
+                timestamp: jiff::Timestamp::now(),
                 sampled_value: vec![SampledValueType {
                     custom_data: None,
                     value: dec!(0.0),
@@ -3755,7 +3754,7 @@ mod tests {
             id_token_info: Some(IdTokenInfoType {
                 custom_data: None,
                 status: AuthorizationStatusEnumType::Accepted,
-                cache_expiry_date_time: Some(Utc::now()),
+                cache_expiry_date_time: Some(jiff::Timestamp::now()),
                 charging_priority: Some(0),
                 language1: Some("".to_string()),
                 evse_id: Some(vec![1]),
@@ -3937,8 +3936,8 @@ mod tests {
             firmware: FirmwareType {
                 custom_data: None,
                 location: "".to_string(),
-                retrieve_date_time: Utc::now(),
-                install_date_time: Some(Utc::now()),
+                retrieve_date_time: jiff::Timestamp::now(),
+                install_date_time: Some(jiff::Timestamp::now()),
                 signing_certificate: Some("signing_certificate".to_string()),
                 signature: Some("signature".to_string()),
             },

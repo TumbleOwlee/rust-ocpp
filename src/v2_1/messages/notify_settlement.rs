@@ -4,8 +4,7 @@ use crate::v2_1::datatypes::address::AddressType;
 use crate::v2_1::datatypes::custom_data::CustomDataType;
 use crate::v2_1::enumerations::payment_status::PaymentStatusEnumType;
 use crate::v2_1::helpers::datetime_rfc3339;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 use rust_decimal::Decimal;
 use validator::Validate;
 
@@ -29,7 +28,7 @@ pub struct NotifySettlementRequest {
     pub settlement_amount: Decimal,
     /// The time when the settlement was done.
     #[serde(with = "datetime_rfc3339")]
-    pub settlement_time: DateTime<Utc>,
+    pub settlement_time: Timestamp,
     pub status: PaymentStatusEnumType,
     /// Additional information from payment terminal/payment process.
     #[serde(skip_serializing_if = "Option::is_none")]

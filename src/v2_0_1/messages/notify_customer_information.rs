@@ -2,8 +2,7 @@
 
 use crate::v2_0_1::datatypes::custom_data::CustomDataType;
 use crate::v2_0_1::helpers::datetime_rfc3339;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 use validator::Validate;
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, Clone, PartialEq, Validate, Default)]
@@ -16,7 +15,7 @@ pub struct NotifyCustomerInformationRequest {
     pub data: String,
     ///  Timestamp of the moment this message was generated at the Charging Station.
     #[serde(with = "datetime_rfc3339")]
-    pub generated_at: DateTime<Utc>,
+    pub generated_at: Timestamp,
     /// The Id of the request.
     pub request_id: i32,
     /// Sequence number of this message. First message starts at 0.

@@ -5,8 +5,7 @@ use crate::v2_1::datatypes::custom_data::CustomDataType;
 use crate::v2_1::datatypes::status_info::StatusInfoType;
 use crate::v2_1::enumerations::notify_ev_charging_needs_status::NotifyEVChargingNeedsStatusEnumType;
 use crate::v2_1::helpers::datetime_rfc3339;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 use validator::Validate;
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, Clone, PartialEq, Validate, Default)]
@@ -31,7 +30,7 @@ pub struct NotifyEVChargingNeedsRequest {
         skip_serializing_if = "Option::is_none",
         with = "datetime_rfc3339::option"
     )]
-    pub timestamp: Option<DateTime<Utc>>,
+    pub timestamp: Option<Timestamp>,
 }
 
 static_assertions::assert_impl_all!(NotifyEVChargingNeedsRequest: serde::Serialize, serde::de::DeserializeOwned, Clone, core::fmt::Debug, PartialEq, Default, validator::Validate);

@@ -3,8 +3,7 @@
 use crate::v2_1::datatypes::custom_data::CustomDataType;
 use crate::v2_1::datatypes::price_level_schedule_entry::PriceLevelScheduleEntryType;
 use crate::v2_1::helpers::datetime_rfc3339;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 use validator::Validate;
 
 /// The PriceLevelScheduleType is modeled after the same type that is defined in ISO 15118-20, such that if it is supplied by an EMSP as a signed EXI message, the conversion from EXI to JSON (in OCPP) and back to EXI (for ISO 15118-20) does not change the digest and therefore does not invalidate the signature.
@@ -27,7 +26,7 @@ pub struct PriceLevelScheduleType {
     pub price_schedule_id: u32,
     /// Starting point of this price schedule.
     #[serde(with = "datetime_rfc3339")]
-    pub time_anchor: DateTime<Utc>,
+    pub time_anchor: Timestamp,
 }
 
 static_assertions::assert_impl_all!(PriceLevelScheduleType: serde::Serialize, serde::de::DeserializeOwned, Clone, core::fmt::Debug, PartialEq, Default, validator::Validate);

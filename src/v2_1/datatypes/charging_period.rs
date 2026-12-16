@@ -3,8 +3,7 @@
 use crate::v2_1::datatypes::cost_dimension::CostDimensionType;
 use crate::v2_1::datatypes::custom_data::CustomDataType;
 use crate::v2_1::helpers::datetime_rfc3339;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 use validator::Validate;
 
 /// A ChargingPeriodType consists of a start time, and a list of possible values that influence this period, for example: amount of energy charged this period, maximum current during this period etc.
@@ -18,7 +17,7 @@ pub struct ChargingPeriodType {
     pub dimensions: Option<Vec<CostDimensionType>>,
     /// Start timestamp of charging period. A period ends when the next period starts. The last period ends when the session ends.
     #[serde(with = "datetime_rfc3339")]
-    pub start_period: DateTime<Utc>,
+    pub start_period: Timestamp,
     /// Unique identifier of the Tariff that was used to calculate cost. If not provided, then cost was calculated by some other means.
     #[serde(skip_serializing_if = "Option::is_none")]
     #[validate(length(max = 60))]

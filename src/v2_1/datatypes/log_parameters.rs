@@ -2,8 +2,7 @@
 
 use crate::v2_1::datatypes::custom_data::CustomDataType;
 use crate::v2_1::helpers::datetime_rfc3339;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 use validator::Validate;
 
 /// Generic class for the configuration of logging entries.
@@ -18,14 +17,14 @@ pub struct LogParametersType {
         skip_serializing_if = "Option::is_none",
         with = "datetime_rfc3339::option"
     )]
-    pub latest_timestamp: Option<DateTime<Utc>>,
+    pub latest_timestamp: Option<Timestamp>,
     /// This contains the date and time of the oldest logging information to include in the diagnostics.
     #[serde(
         default,
         skip_serializing_if = "Option::is_none",
         with = "datetime_rfc3339::option"
     )]
-    pub oldest_timestamp: Option<DateTime<Utc>>,
+    pub oldest_timestamp: Option<Timestamp>,
     /// The URL of the location at the remote system where the log should be stored.
     #[validate(length(max = 2000))]
     pub remote_location: String,

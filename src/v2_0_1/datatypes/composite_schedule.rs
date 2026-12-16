@@ -4,8 +4,7 @@ use crate::v2_0_1::datatypes::charging_schedule_period::ChargingSchedulePeriodTy
 use crate::v2_0_1::datatypes::custom_data::CustomDataType;
 use crate::v2_0_1::enumerations::charging_rate_unit::ChargingRateUnitEnumType;
 use crate::v2_0_1::helpers::datetime_rfc3339;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 use validator::Validate;
 
 /// Composite_ Schedule
@@ -29,7 +28,7 @@ pub struct CompositeScheduleType {
     /// urn:x-oca:ocpp:uid:1:569456
     /// Date and time at which the schedule becomes active. All time measurements within the schedule are relative to this timestamp.
     #[serde(with = "datetime_rfc3339")]
-    pub schedule_start: DateTime<Utc>,
+    pub schedule_start: Timestamp,
 }
 
 static_assertions::assert_impl_all!(CompositeScheduleType: serde::Serialize, serde::de::DeserializeOwned, Clone, core::fmt::Debug, PartialEq, Default, validator::Validate);

@@ -3,8 +3,7 @@
 use crate::v2_0_1::datatypes::custom_data::CustomDataType;
 use crate::v2_0_1::datatypes::event_data::EventDataType;
 use crate::v2_0_1::helpers::datetime_rfc3339;
-use chrono::DateTime;
-use chrono::Utc;
+use jiff::Timestamp;
 use validator::Validate;
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, Clone, PartialEq, Validate, Default)]
@@ -16,7 +15,7 @@ pub struct NotifyEventRequest {
     pub event_data: Vec<EventDataType>,
     /// Timestamp of the moment this message was generated at the Charging Station.
     #[serde(with = "datetime_rfc3339")]
-    pub generated_at: DateTime<Utc>,
+    pub generated_at: Timestamp,
     /// Sequence number of this message. First message starts at 0.
     pub seq_no: i32,
     /// “to be continued” indicator. Indicates whether another part of the report follows in an upcoming notifyEventRequest message. Default value when omitted is false.
